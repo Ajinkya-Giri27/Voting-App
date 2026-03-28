@@ -83,7 +83,7 @@ pipeline {
                 // Apply all Kubernetes manifests
                 sh "kubectl apply -f k8s/namespace.yaml"
                 sh "kubectl apply -f k8s/configmap.yaml"
-                sh "kubectl apply -f k8s/secret.yaml"
+                // secret.yaml is applied manually (not in git for security)
                 sh "kubectl apply -f k8s/redis-deployment.yaml"
                 sh "kubectl apply -f k8s/vote-deployment.yaml"
                 sh "kubectl apply -f k8s/result-deployment.yaml"
