@@ -2,8 +2,8 @@ pipeline {
     agent any
 
     environment {
-        AWS_ACCOUNT_ID = '<YOUR_AWS_ACCOUNT_ID>'
-        AWS_REGION     = 'us-east-1'
+        AWS_ACCOUNT_ID = '655790569769'
+        AWS_REGION     = 'ap-south-1'
         ECR_REGISTRY   = "${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com"
         IMAGE_VOTE     = 'voting-app-vote'
         IMAGE_RESULT   = 'voting-app-result'
