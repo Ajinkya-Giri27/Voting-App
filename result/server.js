@@ -1,5 +1,6 @@
 var express = require('express'),
     async = require('async'),
+    path = require('path'),
     { Pool } = require('pg'),
     cookieParser = require('cookie-parser'),
     app = express(),
@@ -18,7 +19,7 @@ io.on('connection', function (socket) {
 });
 
 var pool = new Pool({
-  connectionString: 'postgres://postgres:postgres@localhost/postgres'
+  connectionString: process.env.DATABASE_URL || 'postgres://postgres:postgres@localhost/postgres'
 });
 
 async.retry(
@@ -69,6 +70,17 @@ app.use(express.static(__dirname + '/views'));
 
 app.get('/', function (req, res) {
   res.sendFile(path.resolve(__dirname + '/views/index.html'));
+});
+
+app.get('/api/results', function (req, res) {
+  pool.query('SELECT vote, COUNT(id) AS count FROM votes GROUP BY vote', [], function(err, result) {
+    if (err) {
+      console.error("Error performing query: " + err);
+      return res.status(500).json({ error: 'Database query failed' });
+    }
+    var votes = collectVotesFromResult(result);
+    res.json(votes);
+  });
 });
 
 server.listen(port, function () {
